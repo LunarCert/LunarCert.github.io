@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Monochrome silhouette for Safari pinned tabs; Safari applies the mask-icon color. -->
+  <!-- Crescent = outer moon disc XOR inner bite (even-odd), matching the color icon exactly. -->
+  <path fill-rule="evenodd" fill="#000"
+        d="M9.5 28 a18 18 0 1 0 36 0 a18 18 0 1 0 -36 0 Z
+           M22.5 22.5 a16.5 16.5 0 1 0 33 0 a16.5 16.5 0 1 0 -33 0 Z"/>
+  <!-- return-certificate check -->
+  <path d="M37.7 44 L41.8 48 L49 39.8" fill="none" stroke="#000"
+        stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

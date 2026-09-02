@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LunarCert: return-checked multi-site planning with reusable return certificates and selective replanning for long-duration crewed lunar-rover missions.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="LunarCert | Project Page">
+  <meta property="og:description" content="Return certificates and selective replanning for long-duration crewed lunar-rover missions, evaluated on 400 matched lunar-terrain tasks.">
+  <meta property="og:image" content="assets/replays/lunarcert_dynamic_mission_poster.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LunarCert | Project Page">
+  <meta name="twitter:description" content="Return certificates and selective replanning for long-duration crewed lunar-rover missions, evaluated on 400 matched lunar-terrain tasks.">
+  <meta name="twitter:image" content="assets/replays/lunarcert_dynamic_mission_poster.png">
+  <!-- DEPLOY TODO: og:url, twitter:image as an absolute URL, and <link rel="canonical">
+       all need the real hostname, which does not exist yet. A relative og:image works
+       on some crawlers and not others; an invented domain works on none. Add all four
+       once the page has an address, and fill in the author fields below at
+       camera-ready, when the submission is no longer anonymous. -->
+  <title>LunarCert | Project Page</title>
+  <!-- Icon set: last suitable rel=icon wins; SVG-capable browsers take the vector. -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192x192.png">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/lunarcert-icon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="mask-icon" href="assets/icons/safari-pinned-tab.svg" color="#009E73">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <meta name="theme-color" content="#172434">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "LunarCert: Online Multi-Site Planning with Return Certificates for Long-Duration Crewed Lunar Rover Expeditions",
+    "description": "Return-checked multi-site planning with reusable return certificates and selective replanning for long-duration crewed lunar-rover missions, evaluated on 400 matched tasks from real lunar terrain maps.",
+    "image": "assets/replays/lunarcert_dynamic_mission_poster.png",
+    "inLanguage": "en",
+    "creativeWorkStatus": "Under review",
+    "keywords": "lunar rover, motion and path planning, return certificate, selective replanning, multi-site mission planning"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to results</a>
+
+  <!-- Section navigation. The active link is set by site.js from an
+       IntersectionObserver; without JavaScript the links still work. -->
+  <header class="site-nav">
+    <nav class="site-nav-inner" aria-label="Sections of this page">
+      <a class="site-nav-brand" href="#top">LunarCert</a>
+      <ul class="site-nav-links">
+        <li><a href="#method-context">Method</a></li>
+        <li><a href="#experimental-setup">Setup</a></li>
+        <li><a href="#aggregate-results">Results</a></li>
+        <li><a href="#field-matrix">Environments</a></li>
+        <li><a href="#case-matrix">Replays</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="paper-hero" id="top" aria-labelledby="hero-title">
+      <h1 id="hero-title">LunarCert: Online Multi-Site Planning with Return Certificates for Long-Duration Crewed Lunar Rover Expeditions</h1>
+      <div class="publication-meta">
+        <p class="publication-authors">Anonymous Authors</p>
+        <div class="hero-actions">
+          <span class="button button-disabled">Code (coming soon)</span>
+        </div>
+      </div>
+
+      <article class="paper-abstract" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p>Long-duration crewed lunar-rover missions need to visit several science sites under uncertain dwell times, time-varying illumination, and location-dependent communication quality. A delay at one site devalues later activities and erodes the time and energy margins needed to return to base. We present LunarCert, an online planning framework built on reusable return certificates: at each checkpoint a passing certificate supplies an explicit route to base with conservative time and energy bounds, so executing that route reaches base by the deadline with the required energy reserve under the environment predictions and bounded execution errors. A return-checked site-order search admits a site only while a certificate survives it, and replanning is gated by a dwell-deviation trigger and a reward-gain threshold. We evaluate 400 336-h six-site tasks over ten south-polar terrain windows. Checkpoint checking removes all 169 return failures of the unchecked itinerary, at a cost of about one completed site. Against <i>Fixed order</i>, LunarCert gains 6.07 return-weighted reward; against replanning after every site (<i>Always replanning</i>), it reduces adopted plans from 4.90 to 1.93 per mission with mean reward differing by less than one point.</p>
+      </article>
+    </section>
+
+    <section class="section section-muted" id="method-context" aria-labelledby="method-title">
+      <header class="section-heading compact-heading">
+        <h2 id="method-title">Method</h2>
+      </header>
+      <div class="method-grid">
+        <figure class="paper-figure method-figure">
+          <a href="assets/figures/framework.png" target="_blank" rel="noreferrer" aria-label="Open the LunarCert method framework at full resolution">
+            <img src="assets/figures/framework.png" alt="LunarCert offline preparation and online execution framework" loading="lazy" width="3642" height="1254">
+          </a>
+          <figcaption>Overview of LunarCert. The offline stage constructs reusable route sets and the departure plan. During execution, checkpoint feedback supports plan continuation, selective replanning, or return.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="experimental-setup" aria-labelledby="setup-title">
+      <header class="section-heading">
+        <p class="kicker">EXPERIMENTAL SETUP</p>
+        <h2 id="setup-title">Parameters and terrain maps</h2>
+      </header>
+
+      <div class="setup-grid">
+        <div class="setup-table-wrap">
+          <span class="panel-label">TASK AND VEHICLE</span>
+          <table class="setup-table">
+            <caption class="visually-hidden">Task, mission, and vehicle parameters</caption>
+            <tbody>
+              <tr><th scope="row">Task matrix</th><td><span class="setup-line">10 maps &times; 4 mission start times &times; 10 execution seeds = 400 tasks</span><span class="setup-line">Start times are separated by 177.18 h (about a quarter synodic day) so the four phases sample distinct illumination states</span></td></tr>
+              <tr><th scope="row">Mission horizon</th><td>14 days; 6 science sites per task</td></tr>
+              <tr><th scope="row">Vehicle</th><td><span class="setup-line">Mass: <i>m</i> = 3000 kg; nominal speed: <i>v</i><sub>0</sub> = 1.0 m/s</span><span class="setup-line">Rolling resistance: <i>c</i><sub>rr</sub> = 0.08; drive efficiency: &eta;<sub>d</sub> = 0.75</span></td></tr>
+              <tr><th scope="row">Energy budget and reserve</th><td>800 kWh equivalent usable onboard energy; 160 kWh terminal reserve</td></tr>
+              <tr><th scope="row">Power and clock</th><td><span class="setup-line">Prediction interval: 15 min</span><span class="setup-line">Baseline: 1.2 kW; darkness-related: +0.8 kW</span><span class="setup-line">Communication: +0.15 kW; science: +0.5 kW</span></td></tr>
+              <tr><th scope="row">Dwell model</th><td><span class="setup-line">Six-site nominal pattern: (25.5, 30, 34.5, 30, 25.5, 30) h</span><span class="setup-line">Realized range: 0.5 &times; nominal to 72 h; 72 h is an acceptance bound</span><span class="setup-line">Shorter / nominal / longer probabilities: 0.20 / 0.35 / 0.45</span></td></tr>
+              <tr><th scope="row">Execution uncertainty</th><td><span class="setup-line">Speed multiplier: [0.95, 1.00]</span><span class="setup-line">Mechanical-energy and auxiliary-power multipliers: [1.00, 1.05]</span><span class="setup-line">One task-wide triple per seed; first seed is the worst corner</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="setup-table-wrap">
+          <span class="panel-label">TERRAIN AND SEARCH</span>
+          <table class="setup-table">
+            <caption class="visually-hidden">Terrain processing and search parameters</caption>
+            <tbody>
+              <tr><th scope="row">DEM source</th><td>NASA/GSFC PGDA high-resolution LOLA south-pole DEM, Product 78</td></tr>
+              <tr><th scope="row">Terrain processing</th><td>10 m traversability grid; 80 m planning graph; south-polar stereographic projection</td></tr>
+              <tr><th scope="row">Traversability</th><td><span class="setup-line">Limits: slope &le; 24&deg;; slip risk &le; 0.4</span><span class="setup-line">Blocked-cell rule: more than 35% blocked subcells</span><span class="setup-line">80-m certificate graph; local navigation verifies the 10-m cells</span></td></tr>
+              <tr><th scope="row">Site generation</th><td><span class="setup-line">Base-path distance: 2-9 km; separation: at least 1.5 km</span></td></tr>
+              <tr><th scope="row">Science score</th><td><span class="setup-line">Weighted science score: illumination deficit (0.34), roughness (0.28), distance (0.20), inverse elevation (0.18)</span><span class="setup-line">Reward: 10&ndash;100</span></td></tr>
+              <tr><th scope="row">Search limits</th><td><span class="setup-line">Candidate routes: K<sub>p</sub> = K = 3</span><span class="setup-line">Search expansion limit: 50,000</span><span class="setup-line">Bounded search is feasible but not globally optimal</span></td></tr>
+              <tr><th scope="row">Replanning thresholds</th><td><span class="setup-line">Dwell deviation: &delta;<sub>d</sub> = 12 h</span><span class="setup-line">Reward improvement: &delta;<sub>r</sub> = 10</span><span class="setup-line">Candidate is accepted only when feasible and improves predicted reward by at least &delta;<sub>r</sub> (or the current plan fails)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="terrain-data-title">Ten terrain maps from real lunar elevation data</h3>
+
+      <div class="terrain-map-grid" aria-label="Ten terrain maps">
+        <figure class="terrain-card">
+          <a href="assets/terrain_maps/terrain_01.png" target="_blank" rel="noreferrer"><img src="assets/terrain_maps/terrain_01_thumb.webp" alt="Elevation preview for terrain map 01" loading="lazy" width="320" height="320"></a>
+          <figcaption><span class="figure-index">MAP 01</span></figcaption>
+        </figure>
+        <figure class="terrain-card">
+          <a href="assets/terrain_maps/terrain_02.png" target="_blank" rel="noreferrer"><img src="assets/terrain_maps/terrain_02_thumb.webp" alt="Elevation preview for terrain map 02" loading="lazy" width="320" height="320"></a>
+          <figcaption><span class="figure-index">MAP 02</span></figcaption>
+        </figure>
+        <figure class="terrain-card">
+          <a href="assets/terrain_maps/terrain_03.png" target="_blank" rel="noreferrer"><img src="assets/terrain_maps/terrain_03_thumb.webp" alt="Elevation preview for terrain map 03" loading="lazy" width="320" height="320"></a>
+          <figcaption><span class="figure-index">MAP 03</span></figcaption>
+        </figure>
+        <figure class="terrain-card">
+          <a href="assets/terrain_maps/terrain_04.png" target="_blank" rel="noreferrer"><img src="assets/terrain_maps/terrain_04_thumb.webp" alt="Elevation preview for terrain map 04" loading="lazy" width="320" height="320"></a>
+          <figcaption><span class="figure-index">MAP 04</span></figcaption>
+        </figure>
+        <figure class="terrain-card">
+          <a href="assets/terrain_maps/terrain_05.png" target="_blank" rel="noreferrer"><img src="assets/terrain_maps/terrain_05_thumb.webp" alt="Elevation preview for terrain map 05" loading="lazy" width="320" height="320"></a>
+          <figcaption><span class="figure-index">MAP 05</span></figcaption>
+        </figure>
+        <figure class="terrain-card">
+          <a href="assets/terrain_maps/terrain_06.png" target="_blank" rel="noreferrer"><img src="assets/terrain_maps/terrain_06_thumb.webp" alt="Elevation preview for terrain map 06" loading="lazy" width="320" height="320"></a>
+          <figcaption><span class="figure-index">MAP 06</span></figcaption>
+        </figure>
+        <figure class="terrain-card">
+          <a href="assets/terrain_maps/terrain_07.png" target="_blank" rel="noreferrer"><img src="assets/terrain_maps/terrain_07_thumb.webp" alt="Elevation preview for terrain map 07" loading="lazy" width="320" height="320"></a>
+          <figcaption><span class="figure-index">MAP 07</span></figcaption>
+        </figure>
+        <figure class="terrain-card">
+          <a href="assets/terrain_maps/terrain_08.png" target="_blank" rel="noreferrer"><img src="assets/terrain_maps/terrain_08_thumb.webp" alt="Elevation preview for terrain map 08" loading="lazy" width="320" height="320"></a>
+          <figcaption><span class="figure-index">MAP 08</span></figcaption>
+        </figure>
+        <figure class="terrain-card">
+          <a href="assets/terrain_maps/terrain_09.png" target="_blank" rel="noreferrer"><img src="assets/terrain_maps/terrain_09_thumb.webp" alt="Elevation preview for terrain map 09" loading="lazy" width="320" height="320"></a>
+          <figcaption><span class="figure-index">MAP 09</span></figcaption>
+        </figure>
+        <figure class="terrain-card">
+          <a href="assets/terrain_maps/terrain_10.png" target="_blank" rel="noreferrer"><img src="assets/terrain_maps/terrain_10_thumb.webp" alt="Elevation preview for terrain map 10" loading="lazy" width="320" height="320"></a>
+          <figcaption><span class="figure-index">MAP 10</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="aggregate-results" aria-labelledby="aggregate-title">
+      <header class="section-heading">
+        <p class="kicker">MAIN RESULTS</p>
+        <h2 id="aggregate-title">Results across 400 tasks</h2>
+        <p>LunarCert returned in every task with a mean reward within one point of Always replanning, while accepting 61% fewer adopted plans and expanding 18% fewer search expansions.</p>
+      </header>
+      <div class="results-table-wrap">
+        <table class="results-table">
+          <caption>400 matched task inputs. Reward is mean &plusmn; SD; other entries are task means. The LunarCert row is the (12 h, 10) rerun; comparator rows come from the frozen matched run.</caption>
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col">Return success</th><th scope="col">Return-weighted reward<br>(mean &plusmn; SD)</th><th scope="col">Sites<br>(mean)</th><th scope="col">Minimum return margin<br>(mean kWh)</th><th scope="col">Adopted plans<br>(mean)</th><th scope="col">Search expansions<br>(mean)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Always replanning</th><td>400/400</td><td>407.7 &plusmn; 66.5</td><td>4.90<sup>&dagger;</sup></td><td>129.1</td><td>4.90<sup>&dagger;</sup></td><td>745.4</td></tr>
+            <tr class="proposed-row"><th scope="row">LunarCert</th><td>400/400</td><td>408.6 &plusmn; 64.6</td><td>4.93</td><td>134.0</td><td>1.93</td><td>607.5</td></tr>
+            <tr><th scope="row">Fixed order (checked)</th><td>400/400</td><td>402.5 &plusmn; 69.1</td><td>4.87</td><td>140.6</td><td>1.00</td><td>542.8<sup>&ddagger;</sup></td></tr>
+            <tr><th scope="row">Fixed itinerary (open-loop)</th><td>231/400</td><td>287.3 &plusmn; 246.9</td><td>6.00</td><td>n/a<sup>&sect;</sup></td><td>1.00</td><td>542.8<sup>&ddagger;</sup></td></tr>
+            <tr><th scope="row">Return on overrun</th><td>400/400</td><td>145.1 &plusmn; 94.6</td><td>1.81</td><td>445.4</td><td>1.00</td><td>542.8<sup>&ddagger;</sup></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="case-note"><sup>&dagger;</sup> Always replanning's final empty-return decision is not counted. <sup>&ddagger;</sup> The three one-plan baselines share the departure search. <sup>&sect;</sup> <code>n/a</code>: the open-loop policy performs no return-feasibility checks, so no margin is monitored.</p>
+
+
+      <div class="media-list">
+        <figure class="result-media" id="figure-d1">
+          <figcaption class="media-caption" id="caption-d1">
+            <h3>Mission execution and return certificate</h3>
+          </figcaption>
+          <div class="media-panel">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/replays/lunarcert_dynamic_mission_poster.png" aria-label="Mission execution and return certificate animation" aria-describedby="caption-d1">
+              <source src="assets/replays/lunarcert_dynamic_mission.mp4" type="video/mp4">
+              <a href="assets/replays/lunarcert_dynamic_mission.mp4" download>Download MP4</a>
+            </video>
+          </div>
+        </figure>
+
+        <figure class="result-media" id="figure-d2">
+          <figcaption class="media-caption" id="caption-d2">
+            <h3>Time-varying field and required return energy</h3>
+          </figcaption>
+          <div class="media-panel">
+            <video controls muted playsinline preload="none" width="1680" height="786" data-poster="assets/replays/lunarcert_field_cost_poster.png" aria-label="Time-varying field and required return energy animation" aria-describedby="caption-d2">
+              <source src="assets/replays/lunarcert_field_cost.mp4" type="video/mp4">
+              <a href="assets/replays/lunarcert_field_cost.mp4" download>Download MP4</a>
+            </video>
+          </div>
+        </figure>
+
+        <figure class="result-media" id="figure-d3">
+          <figcaption class="media-caption" id="caption-d3">
+            <h3>Return certificates across sites and times</h3>
+          </figcaption>
+          <div class="media-panel">
+            <video controls muted playsinline preload="none" width="1680" height="786" data-poster="assets/replays/lunarcert_certificate_tube_poster.png" aria-label="Return certificates across sites and departure times" aria-describedby="caption-d3">
+              <source src="assets/replays/lunarcert_certificate_tube.mp4" type="video/mp4">
+              <a href="assets/replays/lunarcert_certificate_tube.mp4" download>Download MP4</a>
+            </video>
+          </div>
+        </figure>
+
+        <figure class="result-media" id="figure-d4">
+          <figcaption class="media-caption" id="caption-d4">
+            <h3>Reusable return-route trees</h3>
+          </figcaption>
+          <div class="media-panel">
+            <video controls muted playsinline preload="none" width="1800" height="1012" data-poster="assets/replays/lunarcert_return_tree_build_poster.png" aria-label="Construction of reusable return-route trees animation" aria-describedby="caption-d4">
+              <source src="assets/replays/lunarcert_return_tree_build.mp4" type="video/mp4">
+              <a href="assets/replays/lunarcert_return_tree_build.mp4" download>Download MP4</a>
+            </video>
+          </div>
+        </figure>
+
+        <figure class="result-media" id="figure-d5">
+          <figcaption class="media-caption" id="caption-d5">
+            <h3>Return-checked site-order search</h3>
+          </figcaption>
+          <div class="media-panel">
+            <video controls muted playsinline preload="none" width="1800" height="1012" data-poster="assets/replays/lunarcert_site_order_search_poster.png" aria-label="Return-checked site-order search animation" aria-describedby="caption-d5">
+              <source src="assets/replays/lunarcert_site_order_search.mp4" type="video/mp4">
+              <a href="assets/replays/lunarcert_site_order_search.mp4" download>Download MP4</a>
+            </video>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="field-matrix" aria-labelledby="field-matrix-title">
+      <header class="section-heading">
+        <p class="kicker">TIME-VARYING FIELDS</p>
+        <h2 id="field-matrix-title">Terrain illumination over time</h2>
+      </header>
+
+      <div class="case-matrix-grid">
+        <figure class="case-matrix-card field-matrix-card" id="field-01">
+          <div class="case-matrix-head"><span class="figure-index">FIELD 01</span></div>
+          <h3>Strong sunset-to-dark transition</h3>
+          <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_01_poster.png" aria-label="Field 01 time-varying environment animation" aria-describedby="field-01-note"><source src="assets/field_matrix/field_01.mp4" type="video/mp4"><a href="assets/field_matrix/field_01.mp4" download>Download Field 01 MP4</a></video></div>
+        </figure>
+
+        <figure class="case-matrix-card field-matrix-card" id="field-02">
+          <div class="case-matrix-head"><span class="figure-index">FIELD 02</span></div>
+          <h3>Strong dark-to-lit transition</h3>
+          <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_02_poster.png" aria-label="Field 02 time-varying environment animation" aria-describedby="field-02-note"><source src="assets/field_matrix/field_02.mp4" type="video/mp4"><a href="assets/field_matrix/field_02.mp4" download>Download Field 02 MP4</a></video></div>
+        </figure>
+
+        <figure class="case-matrix-card field-matrix-card" id="field-03">
+          <div class="case-matrix-head"><span class="figure-index">FIELD 03</span></div>
+          <h3>Lit-to-dark transition</h3>
+          <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_03_poster.png" aria-label="Field 03 time-varying environment animation" aria-describedby="field-03-note"><source src="assets/field_matrix/field_03.mp4" type="video/mp4"><a href="assets/field_matrix/field_03.mp4" download>Download Field 03 MP4</a></video></div>
+        </figure>
+
+        <figure class="case-matrix-card field-matrix-card" id="field-04">
+          <div class="case-matrix-head"><span class="figure-index">FIELD 04</span></div>
+          <h3>Dark-to-lit transition</h3>
+          <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_04_poster.png" aria-label="Field 04 time-varying environment animation" aria-describedby="field-04-note"><source src="assets/field_matrix/field_04.mp4" type="video/mp4"><a href="assets/field_matrix/field_04.mp4" download>Download Field 04 MP4</a></video></div>
+        </figure>
+
+        <figure class="case-matrix-card field-matrix-card" id="field-05">
+          <div class="case-matrix-head"><span class="figure-index">FIELD 05</span></div>
+          <h3>Dark-to-lit transition</h3>
+          <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_05_poster.png" aria-label="Field 05 time-varying environment animation" aria-describedby="field-05-note"><source src="assets/field_matrix/field_05.mp4" type="video/mp4"><a href="assets/field_matrix/field_05.mp4" download>Download Field 05 MP4</a></video></div>
+        </figure>
+
+        <figure class="case-matrix-card field-matrix-card" id="field-06">
+          <div class="case-matrix-head"><span class="figure-index">FIELD 06</span></div>
+          <h3>Dark-to-lit transition</h3>
+          <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_06_poster.png" aria-label="Field 06 time-varying environment animation" aria-describedby="field-06-note"><source src="assets/field_matrix/field_06.mp4" type="video/mp4"><a href="assets/field_matrix/field_06.mp4" download>Download Field 06 MP4</a></video></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-muted" id="case-matrix" aria-labelledby="case-matrix-title">
+      <header class="section-heading">
+        <p class="kicker">ADDITIONAL MISSION REPLAYS</p>
+        <h2 id="case-matrix-title">Ten representative LunarCert mission replays</h2>
+      </header>
+
+      <div class="case-matrix-grid">
+        <figure class="case-matrix-card" id="case-01">
+          <div class="case-matrix-head"><span class="figure-index">CASE 01</span></div>
+          <div class="case-matrix-media">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/case_matrix/case_01_poster.png" aria-label="Case 01 LunarCert mission replay" aria-describedby="case-01-note">
+              <source src="assets/case_matrix/case_01.mp4" type="video/mp4">
+              <a href="assets/case_matrix/case_01.mp4" download>Download Case 01 MP4</a>
+            </video>
+          </div>
+          <figcaption>
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S3, S4</dd></div><div><dt>Return-weighted reward</dt><dd>332.4</dd></div><div><dt>Minimum return margin</dt><dd>191.0 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          </figcaption>
+        </figure>
+
+        <figure class="case-matrix-card" id="case-02">
+          <div class="case-matrix-head"><span class="figure-index">CASE 02</span></div>
+          <div class="case-matrix-media">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/case_matrix/case_02_poster.png" aria-label="Case 02 LunarCert mission replay" aria-describedby="case-02-note">
+              <source src="assets/case_matrix/case_02.mp4" type="video/mp4">
+              <a href="assets/case_matrix/case_02.mp4" download>Download Case 02 MP4</a>
+            </video>
+          </div>
+          <figcaption>
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S3 &rarr; S5 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S2, S4</dd></div><div><dt>Return-weighted reward</dt><dd>306.9</dd></div><div><dt>Minimum return margin</dt><dd>101.0 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          </figcaption>
+        </figure>
+
+        <figure class="case-matrix-card" id="case-03">
+          <div class="case-matrix-head"><span class="figure-index">CASE 03</span></div>
+          <div class="case-matrix-media">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/case_matrix/case_03_poster.png" aria-label="Case 03 LunarCert mission replay" aria-describedby="case-03-note">
+              <source src="assets/case_matrix/case_03.mp4" type="video/mp4">
+              <a href="assets/case_matrix/case_03.mp4" download>Download Case 03 MP4</a>
+            </video>
+          </div>
+          <figcaption>
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S4 &rarr; S6 &rarr; S1 &rarr; S5</dd></div><div><dt>Sites skipped</dt><dd>S3</dd></div><div><dt>Return-weighted reward</dt><dd>395.5</dd></div><div><dt>Minimum return margin</dt><dd>174.7 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          </figcaption>
+        </figure>
+
+        <figure class="case-matrix-card" id="case-04">
+          <div class="case-matrix-head"><span class="figure-index">CASE 04</span></div>
+          <div class="case-matrix-media">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/case_matrix/case_04_poster.png" aria-label="Case 04 LunarCert mission replay" aria-describedby="case-04-note">
+              <source src="assets/case_matrix/case_04.mp4" type="video/mp4">
+              <a href="assets/case_matrix/case_04.mp4" download>Download Case 04 MP4</a>
+            </video>
+          </div>
+          <figcaption>
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S6 &rarr; S4</dd></div><div><dt>Sites skipped</dt><dd>S3</dd></div><div><dt>Return-weighted reward</dt><dd>443.5</dd></div><div><dt>Minimum return margin</dt><dd>37.0 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          </figcaption>
+        </figure>
+
+        <figure class="case-matrix-card" id="case-05">
+          <div class="case-matrix-head"><span class="figure-index">CASE 05</span></div>
+          <div class="case-matrix-media">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/case_matrix/case_05_poster.png" aria-label="Case 05 LunarCert mission replay" aria-describedby="case-05-note">
+              <source src="assets/case_matrix/case_05.mp4" type="video/mp4">
+              <a href="assets/case_matrix/case_05.mp4" download>Download Case 05 MP4</a>
+            </video>
+          </div>
+          <figcaption>
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S3, S4</dd></div><div><dt>Return-weighted reward</dt><dd>332.4</dd></div><div><dt>Minimum return margin</dt><dd>179.9 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          </figcaption>
+        </figure>
+
+        <figure class="case-matrix-card" id="case-06">
+          <div class="case-matrix-head"><span class="figure-index">CASE 06</span></div>
+          <div class="case-matrix-media">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/case_matrix/case_06_poster.png" aria-label="Case 06 LunarCert mission replay" aria-describedby="case-06-note">
+              <source src="assets/case_matrix/case_06.mp4" type="video/mp4">
+              <a href="assets/case_matrix/case_06.mp4" download>Download Case 06 MP4</a>
+            </video>
+          </div>
+          <figcaption>
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S4 &rarr; S3</dd></div><div><dt>Sites skipped</dt><dd>S6</dd></div><div><dt>Return-weighted reward</dt><dd>429.9</dd></div><div><dt>Minimum return margin</dt><dd>78.4 kWh</dd></div><div><dt>Adopted plans</dt><dd>3</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          </figcaption>
+        </figure>
+
+        <figure class="case-matrix-card" id="case-07">
+          <div class="case-matrix-head"><span class="figure-index">CASE 07</span></div>
+          <div class="case-matrix-media">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/case_matrix/case_07_poster.png" aria-label="Case 07 LunarCert mission replay" aria-describedby="case-07-note">
+              <source src="assets/case_matrix/case_07.mp4" type="video/mp4">
+              <a href="assets/case_matrix/case_07.mp4" download>Download Case 07 MP4</a>
+            </video>
+          </div>
+          <figcaption>
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S6 &rarr; S4 &rarr; S5 &rarr; S1</dd></div><div><dt>Sites skipped</dt><dd>S2, S3</dd></div><div><dt>Return-weighted reward</dt><dd>356.2</dd></div><div><dt>Minimum return margin</dt><dd>68.5 kWh</dd></div><div><dt>Adopted plans</dt><dd>3</dd></div><div><dt>Route changes</dt><dd>2</dd></div></dl>
+          </figcaption>
+        </figure>
+
+        <figure class="case-matrix-card" id="case-08">
+          <div class="case-matrix-head"><span class="figure-index">CASE 08</span></div>
+          <div class="case-matrix-media">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/case_matrix/case_08_poster.png" aria-label="Case 08 LunarCert mission replay" aria-describedby="case-08-note">
+              <source src="assets/case_matrix/case_08.mp4" type="video/mp4">
+              <a href="assets/case_matrix/case_08.mp4" download>Download Case 08 MP4</a>
+            </video>
+          </div>
+          <figcaption>
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S4 &rarr; S5 &rarr; S6 &rarr; S3</dd></div><div><dt>Sites skipped</dt><dd>S1</dd></div><div><dt>Return-weighted reward</dt><dd>420.6</dd></div><div><dt>Minimum return margin</dt><dd>37.9 kWh</dd></div><div><dt>Adopted plans</dt><dd>3</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          </figcaption>
+        </figure>
+
+        <figure class="case-matrix-card" id="case-09">
+          <div class="case-matrix-head"><span class="figure-index">CASE 09</span></div>
+          <div class="case-matrix-media">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/case_matrix/case_09_poster.png" aria-label="Case 09 LunarCert mission replay" aria-describedby="case-09-note">
+              <source src="assets/case_matrix/case_09.mp4" type="video/mp4">
+              <a href="assets/case_matrix/case_09.mp4" download>Download Case 09 MP4</a>
+            </video>
+          </div>
+          <figcaption>
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S4 &rarr; S5 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S1, S3</dd></div><div><dt>Return-weighted reward</dt><dd>296.2</dd></div><div><dt>Minimum return margin</dt><dd>176.7 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          </figcaption>
+        </figure>
+
+        <figure class="case-matrix-card" id="case-10">
+          <div class="case-matrix-head"><span class="figure-index">CASE 10</span></div>
+          <div class="case-matrix-media">
+            <video controls muted playsinline preload="none" width="1680" height="862" data-poster="assets/case_matrix/case_10_poster.png" aria-label="Case 10 LunarCert mission replay" aria-describedby="case-10-note">
+              <source src="assets/case_matrix/case_10.mp4" type="video/mp4">
+              <a href="assets/case_matrix/case_10.mp4" download>Download Case 10 MP4</a>
+            </video>
+          </div>
+          <figcaption>
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S5 &rarr; S2 &rarr; S4 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S3</dd></div><div><dt>Return-weighted reward</dt><dd>427.7</dd></div><div><dt>Minimum return margin</dt><dd>154.0 kWh</dd></div><div><dt>Adopted plans</dt><dd>3</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+</main>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
