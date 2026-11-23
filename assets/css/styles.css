@@ -1550,3 +1550,36 @@ body {
     display: none;
   }
 }
+
+/* Manuscript figures and supporting studies share the existing page typography. */
+.method-summary,
+.results-discussion,
+.study-details {
+  max-width: 1000px;
+  margin: 28px auto;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.method-summary { max-width: 920px; }
+.study-details {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.study-details summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+.study-details summary:focus-visible,
+.results-table-wrap:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 5px;
+}
+.study-details[open] summary { margin-bottom: 22px; }
+.revision-figure { margin: 28px auto; }
+.revision-figure-narrow { max-width: 640px; }
+@media (max-width: 900px) {
+  html { scroll-padding-top: 132px; }
+  #further-evaluation .compact-heading > p:last-child { text-align: left; }
+}

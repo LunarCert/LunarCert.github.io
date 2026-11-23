@@ -1,0 +1,14 @@
+{
+  "abstract_matches_current_manuscript": true,
+  "main_result_rows_match_manuscript": 6,
+  "scale_result_rows_match_manuscript": 4,
+  "replay_cards_match_frozen_evidence": 10,
+  "figure_exports_from_current_manuscript_pdfs": 5,
+  "media_dimensions_verified": 36,
+  "local_references_verified": 108,
+  "aria_references_and_unique_ids": true,
+  "withdrawn_claims_absent": true,
+  "structured_metadata_valid": true,
+  "page_sha256": "156cef1dfe9b2c2b6bb9cebd774d4f7fccacc9896a3abf3abf6cc61622f7509f",
+  "stylesheet_sha256": "64156c77aa1dfec4e931ecb2f4c188240db52739ed2d67da6bcb9f4f428fdd51"
+}

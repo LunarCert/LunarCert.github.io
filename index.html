@@ -3,20 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LunarCert: return-checked multi-site planning with reusable return certificates and selective replanning for long-duration crewed lunar-rover missions.">
+  <meta name="description" content="LunarCert: interval-certified multi-site planning with reusable return routes and selective replanning for long-duration crewed lunar-rover missions.">
   <meta property="og:type" content="article">
   <meta property="og:title" content="LunarCert | Project Page">
-  <meta property="og:description" content="Return certificates and selective replanning for long-duration crewed lunar-rover missions, evaluated on 400 matched lunar-terrain tasks.">
-  <meta property="og:image" content="assets/replays/lunarcert_dynamic_mission_poster.png">
+  <meta property="og:description" content="Interval return certification and selective replanning for lunar expeditions: 400 matched tasks, 76.4% fewer plan adoptions, and quantified reward tradeoffs.">
+  <meta property="og:image" content="https://lunarcert.github.io/assets/replays/lunarcert_dynamic_mission_poster.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="LunarCert | Project Page">
-  <meta name="twitter:description" content="Return certificates and selective replanning for long-duration crewed lunar-rover missions, evaluated on 400 matched lunar-terrain tasks.">
-  <meta name="twitter:image" content="assets/replays/lunarcert_dynamic_mission_poster.png">
-  <!-- DEPLOY TODO: og:url, twitter:image as an absolute URL, and <link rel="canonical">
-       all need the real hostname, which does not exist yet. A relative og:image works
-       on some crawlers and not others; an invented domain works on none. Add all four
-       once the page has an address, and fill in the author fields below at
-       camera-ready, when the submission is no longer anonymous. -->
+  <meta name="twitter:description" content="Interval return certification and selective replanning for lunar expeditions: 400 matched tasks, 76.4% fewer plan adoptions, and quantified reward tradeoffs.">
+  <meta name="twitter:image" content="https://lunarcert.github.io/assets/replays/lunarcert_dynamic_mission_poster.png">
+  <meta property="og:url" content="https://lunarcert.github.io/">
+  <link rel="canonical" href="https://lunarcert.github.io/">
   <title>LunarCert | Project Page</title>
   <!-- Icon set: last suitable rel=icon wins; SVG-capable browsers take the vector. -->
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -31,8 +28,9 @@
     "@context": "https://schema.org",
     "@type": "ScholarlyArticle",
     "headline": "LunarCert: Online Multi-Site Planning with Return Certificates for Long-Duration Crewed Lunar Rover Expeditions",
-    "description": "Return-checked multi-site planning with reusable return certificates and selective replanning for long-duration crewed lunar-rover missions, evaluated on 400 matched tasks from real lunar terrain maps.",
-    "image": "assets/replays/lunarcert_dynamic_mission_poster.png",
+    "description": "Interval-certified multi-site planning with reusable return routes and selective replanning for long-duration crewed lunar-rover missions, evaluated on 400 matched tasks from real lunar terrain maps.",
+    "image": "https://lunarcert.github.io/assets/replays/lunarcert_dynamic_mission_poster.png",
+    "url": "https://lunarcert.github.io/",
     "inLanguage": "en",
     "creativeWorkStatus": "Under review",
     "keywords": "lunar rover, motion and path planning, return certificate, selective replanning, multi-site mission planning"
@@ -51,6 +49,7 @@
         <li><a href="#method-context">Method</a></li>
         <li><a href="#experimental-setup">Setup</a></li>
         <li><a href="#aggregate-results">Results</a></li>
+        <li><a href="#further-evaluation">Further evaluation</a></li>
         <li><a href="#field-matrix">Environments</a></li>
         <li><a href="#case-matrix">Replays</a></li>
       </ul>
@@ -69,7 +68,7 @@
 
       <article class="paper-abstract" aria-labelledby="abstract-heading">
         <h2 id="abstract-heading">Abstract</h2>
-        <p>Long-duration crewed lunar-rover missions need to visit several science sites under uncertain dwell times, time-varying illumination, and location-dependent communication quality. A delay at one site devalues later activities and erodes the time and energy margins needed to return to base. We present LunarCert, an online planning framework built on reusable return certificates: at each checkpoint a passing certificate supplies an explicit route to base with conservative time and energy bounds, so executing that route reaches base by the deadline with the required energy reserve under the environment predictions and bounded execution errors. A return-checked site-order search admits a site only while a certificate survives it, and replanning is gated by a dwell-deviation trigger and a reward-gain threshold. We evaluate 400 336-h six-site tasks over ten south-polar terrain windows. Checkpoint checking removes all 169 return failures of the unchecked itinerary, at a cost of about one completed site. Against <i>Fixed order</i>, LunarCert gains 6.07 return-weighted reward; against replanning after every site (<i>Always replanning</i>), it reduces adopted plans from 4.90 to 1.93 per mission with mean reward differing by less than one point.</p>
+        <p>Long-duration crewed lunar expeditions require multi-site science planning that preserves base-return feasibility under uncertain dwell times and time-varying auxiliary loads. Time-varying auxiliary power can make earlier action completion require more return energy. We propose LunarCert, which admits a move, wait or dwell interval only when one stored return route meets the deadline and terminal reserve throughout the predicted completion-time interval. From a certified start, this rule preserves a certified immediate-return option at every accepted checkpoint under accurate environmental forecasts, bounded execution errors and traversable discrete edges. Precomputed return-route trees support bounded site-order search and checkpoint verification; selective replanning uses dwell-deviation triggers and reward-gated plan replacement. On 400 matched 336-h tasks across ten south-polar terrains, LunarCert satisfied the return constraints in every task. Plan adoptions decreased by 76.4% relative to Always replanning, while the signed-rank test favored that baseline. Mean return-weighted reward increased by 25.29 points over an adapted risk-bounded mission planner and 6.07 points over Fixed order. These results quantify the method&#x27;s reward–computation tradeoff.</p>
       </article>
     </section>
 
@@ -77,12 +76,17 @@
       <header class="section-heading compact-heading">
         <h2 id="method-title">Method</h2>
       </header>
+      <div class="method-summary">
+        <p><strong>Certify the full completion interval.</strong> A move, wait or dwell is admitted only when one stored route meets the return deadline and terminal reserve throughout its predicted completion-time interval. This accounts for time-varying loads that can make an earlier departure require more return energy.</p>
+        <p><strong>Reuse return routes.</strong> Three precomputed trees provide candidate return routes for bounded site-order search and checkpoint verification. From a certified start, accepted checkpoints retain an immediate-return option under accurate forecasts, bounded execution errors and traversable discrete edges.</p>
+        <p><strong>Search selectively.</strong> A dwell deviation of at least 12 h or an empty feasible prefix triggers a search. A nonempty retained plan is replaced only when a feasible candidate improves predicted reward by more than 10 points; an empty prefix permits any feasible replacement.</p>
+      </div>
       <div class="method-grid">
         <figure class="paper-figure method-figure">
           <a href="assets/figures/framework.png" target="_blank" rel="noreferrer" aria-label="Open the LunarCert method framework at full resolution">
-            <img src="assets/figures/framework.png" alt="LunarCert offline preparation and online execution framework" loading="lazy" width="3642" height="1254">
+            <img src="assets/figures/framework.png" alt="LunarCert offline preparation and online execution framework" loading="lazy" width="1428" height="490">
           </a>
-          <figcaption>Overview of LunarCert. The offline stage constructs reusable route sets and the departure plan. During execution, checkpoint feedback supports plan continuation, selective replanning, or return.</figcaption>
+          <figcaption>LunarCert preparation and checkpoint execution. Stored candidate routes support departure planning and return checks. Three checkpoint tests determine continuation, replanning or return; solid and dashed branches denote affirmative and negative outcomes. An order with no feasible remaining site triggers a new search and adoption of any feasible replacement.</figcaption>
         </figure>
       </div>
     </section>
@@ -99,13 +103,13 @@
           <table class="setup-table">
             <caption class="visually-hidden">Task, mission, and vehicle parameters</caption>
             <tbody>
-              <tr><th scope="row">Task matrix</th><td><span class="setup-line">10 maps &times; 4 mission start times &times; 10 execution seeds = 400 tasks</span><span class="setup-line">Start times are separated by 177.18 h (about a quarter synodic day) so the four phases sample distinct illumination states</span></td></tr>
-              <tr><th scope="row">Mission horizon</th><td>14 days; 6 science sites per task</td></tr>
+              <tr><th scope="row">Task matrix</th><td><span class="setup-line">10 maps &times; 4 mission start times &times; 10 execution seeds = 400 tasks</span><span class="setup-line">First departure: 14 May 2027, 00:00 UTC; four epochs spaced by 7 d 9 h 11 min</span></td></tr>
+              <tr><th scope="row">Mission horizon</th><td>336 h (14 days); 6 science sites per task</td></tr>
               <tr><th scope="row">Vehicle</th><td><span class="setup-line">Mass: <i>m</i> = 3000 kg; nominal speed: <i>v</i><sub>0</sub> = 1.0 m/s</span><span class="setup-line">Rolling resistance: <i>c</i><sub>rr</sub> = 0.08; drive efficiency: &eta;<sub>d</sub> = 0.75</span></td></tr>
-              <tr><th scope="row">Energy budget and reserve</th><td>800 kWh equivalent usable onboard energy; 160 kWh terminal reserve</td></tr>
+              <tr><th scope="row">Energy budget and reserve</th><td>800 kWh usable onboard energy; 160 kWh terminal reserve; no replenishment</td></tr>
               <tr><th scope="row">Power and clock</th><td><span class="setup-line">Prediction interval: 15 min</span><span class="setup-line">Baseline: 1.2 kW; darkness-related: +0.8 kW</span><span class="setup-line">Communication: +0.15 kW; science: +0.5 kW</span></td></tr>
-              <tr><th scope="row">Dwell model</th><td><span class="setup-line">Six-site nominal pattern: (25.5, 30, 34.5, 30, 25.5, 30) h</span><span class="setup-line">Realized range: 0.5 &times; nominal to 72 h; 72 h is an acceptance bound</span><span class="setup-line">Shorter / nominal / longer probabilities: 0.20 / 0.35 / 0.45</span></td></tr>
-              <tr><th scope="row">Execution uncertainty</th><td><span class="setup-line">Speed multiplier: [0.95, 1.00]</span><span class="setup-line">Mechanical-energy and auxiliary-power multipliers: [1.00, 1.05]</span><span class="setup-line">One task-wide triple per seed; first seed is the worst corner</span></td></tr>
+              <tr><th scope="row">Dwell model</th><td><span class="setup-line">Six-site nominal pattern: (25.5, 30, 34.5, 30, 25.5, 30) h</span><span class="setup-line">Realized range: 0.5 &times; nominal to 72 h; 72 h is the shared upper dwell bound</span><span class="setup-line">Shorter / nominal / longer probabilities: 0.20 / 0.35 / 0.45</span></td></tr>
+              <tr><th scope="row">Execution uncertainty</th><td><span class="setup-line">Speed multiplier: [0.95, 1.00]</span><span class="setup-line">Mechanical-energy and auxiliary-power multipliers: [1.00, 1.05]</span><span class="setup-line">Seeds 20260801–20260810 share dwell vectors and task-wide multipliers across all 40 terrain/epoch combinations; the first realization is the worst corner</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -117,15 +121,26 @@
             <tbody>
               <tr><th scope="row">DEM source</th><td>NASA/GSFC PGDA high-resolution LOLA south-pole DEM, Product 78</td></tr>
               <tr><th scope="row">Terrain processing</th><td>10 m traversability grid; 80 m planning graph; south-polar stereographic projection</td></tr>
-              <tr><th scope="row">Traversability</th><td><span class="setup-line">Limits: slope &le; 24&deg;; slip risk &le; 0.4</span><span class="setup-line">Blocked-cell rule: more than 35% blocked subcells</span><span class="setup-line">80-m certificate graph; local navigation verifies the 10-m cells</span></td></tr>
+              <tr><th scope="row">Traversability</th><td><span class="setup-line">Limits: slope &le; 24&deg;; upper slip ratio &le; 0.42</span><span class="setup-line">Blocked-cell rule: more than 35% blocked subcells</span><span class="setup-line">Certificates apply to the 80-m discrete graph; finer paths require bounds valid at that resolution</span></td></tr>
               <tr><th scope="row">Site generation</th><td><span class="setup-line">Base-path distance: 2-9 km; separation: at least 1.5 km</span></td></tr>
-              <tr><th scope="row">Science score</th><td><span class="setup-line">Weighted science score: illumination deficit (0.34), roughness (0.28), distance (0.20), inverse elevation (0.18)</span><span class="setup-line">Reward: 10&ndash;100</span></td></tr>
-              <tr><th scope="row">Search limits</th><td><span class="setup-line">Candidate routes: K<sub>p</sub> = K = 3</span><span class="setup-line">Search expansion limit: 50,000</span><span class="setup-line">Bounded search is feasible but not globally optimal</span></td></tr>
-              <tr><th scope="row">Replanning thresholds</th><td><span class="setup-line">Dwell deviation: &delta;<sub>d</sub> = 12 h</span><span class="setup-line">Reward improvement: &delta;<sub>r</sub> = 10</span><span class="setup-line">Candidate is accepted only when feasible and improves predicted reward by at least &delta;<sub>r</sub> (or the current plan fails)</span></td></tr>
+              <tr><th scope="row">Science score</th><td><span class="setup-line">Static science proxy: illumination deficit (0.34), roughness (0.28), distance (0.20), inverse elevation (0.18); distance weighting, masking and block averaging follow the manuscript</span><span class="setup-line">Site reward: 10 + 90 &times; normalized score</span></td></tr>
+              <tr><th scope="row">Search limits</th><td><span class="setup-line">Candidate routes: K<sub>p</sub> = K = 3</span><span class="setup-line">Search expansion limit: 50,000</span><span class="setup-line">Returns the highest-ranked feasible plan among explored candidates</span></td></tr>
+              <tr><th scope="row">Replanning thresholds</th><td><span class="setup-line">Dwell deviation: &delta;<sub>d</sub> = 12 h</span><span class="setup-line">Reward improvement: &delta;<sub>r</sub> = 10</span><span class="setup-line">Search starts for |realized &minus; nominal dwell| &ge; &delta;<sub>d</sub> or an empty feasible prefix. Replacement requires a feasible candidate and gain &gt; &delta;<sub>r</sub>; any feasible replacement is accepted for an empty prefix</span></td></tr>
             </tbody>
           </table>
         </div>
       </div>
+
+      <p class="case-note">Energy budgets, reserves and power coefficients are benchmark assumptions. Communication quality is a spatial proxy for auxiliary demand. Time-varying illumination uses SPICE geometry and terrain-horizon checks at 15-minute intervals.</p>
+      <details class="study-details">
+        <summary>View the planning fields</summary>
+        <figure class="paper-figure revision-figure revision-figure-narrow">
+          <a href="assets/figures/lunarcert_environment_matrix.png" target="_blank" rel="noreferrer" aria-label="Open planning fields on a 10 at full resolution">
+            <img src="assets/figures/lunarcert_environment_matrix.png" alt="Planning fields on a 10.24 × 10.24 km terrain window. Illumination is shown at departure and three days later; travel energy includes mechanical energy and auxiliary load for an 80-m move." loading="lazy" width="698" height="813">
+          </a>
+          <figcaption>Planning fields on a 10.24 × 10.24 km terrain window. Illumination is shown at departure and three days later; travel energy includes mechanical energy and auxiliary load for an 80-m move.</figcaption>
+        </figure>
+      </details>
 
       <h3 class="terrain-data-title">Ten terrain maps from real lunar elevation data</h3>
 
@@ -177,26 +192,45 @@
       <header class="section-heading">
         <p class="kicker">MAIN RESULTS</p>
         <h2 id="aggregate-title">Results across 400 tasks</h2>
-        <p>LunarCert returned in every task with a mean reward within one point of Always replanning, while accepting 61% fewer adopted plans and expanding 18% fewer search expansions.</p>
+        <p>LunarCert met the deadline and terminal reserve in all 400 tasks. Mean return-weighted reward increased by 25.29 points over the adapted external baseline and 6.07 points over Fixed order. Selective replanning reduced plan adoptions by 76.4% and site-prefix expansions by 18.5% relative to Always replanning.</p>
       </header>
-      <div class="results-table-wrap">
-        <table class="results-table">
-          <caption>400 matched task inputs. Reward is mean &plusmn; SD; other entries are task means. The LunarCert row is the (12 h, 10) rerun; comparator rows come from the frozen matched run.</caption>
+      <div class="results-table-wrap" tabindex="0" role="region" aria-label="Main results table; scroll horizontally on small screens">
+        <table class="results-table" id="main-results-table">
+          <caption>400 matched tasks. Reward is return-weighted mean &plusmn; SD; sites, margins, plan adoptions and expansions are task means. Sites count completed visits even if return fails.</caption>
           <thead>
-            <tr><th scope="col">Method</th><th scope="col">Return success</th><th scope="col">Return-weighted reward<br>(mean &plusmn; SD)</th><th scope="col">Sites<br>(mean)</th><th scope="col">Minimum return margin<br>(mean kWh)</th><th scope="col">Adopted plans<br>(mean)</th><th scope="col">Search expansions<br>(mean)</th></tr>
+            <tr><th scope="col">Method</th><th scope="col">Return success</th><th scope="col">Return-weighted reward<br>(mean &plusmn; SD)</th><th scope="col">Sites<br>(mean)</th><th scope="col">Minimum return margin<br>(mean kWh)</th><th scope="col">Plan adoptions<br>(mean)</th><th scope="col">Site-prefix expansions<br>(mean)</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Always replanning</th><td>400/400</td><td>407.7 &plusmn; 66.5</td><td>4.90<sup>&dagger;</sup></td><td>129.1</td><td>4.90<sup>&dagger;</sup></td><td>745.4</td></tr>
-            <tr class="proposed-row"><th scope="row">LunarCert</th><td>400/400</td><td>408.6 &plusmn; 64.6</td><td>4.93</td><td>134.0</td><td>1.93</td><td>607.5</td></tr>
-            <tr><th scope="row">Fixed order (checked)</th><td>400/400</td><td>402.5 &plusmn; 69.1</td><td>4.87</td><td>140.6</td><td>1.00</td><td>542.8<sup>&ddagger;</sup></td></tr>
-            <tr><th scope="row">Fixed itinerary (open-loop)</th><td>231/400</td><td>287.3 &plusmn; 246.9</td><td>6.00</td><td>n/a<sup>&sect;</sup></td><td>1.00</td><td>542.8<sup>&ddagger;</sup></td></tr>
-            <tr><th scope="row">Return on overrun</th><td>400/400</td><td>145.1 &plusmn; 94.6</td><td>1.81</td><td>445.4</td><td>1.00</td><td>542.8<sup>&ddagger;</sup></td></tr>
+            <tr class="proposed-row"><th scope="row">LunarCert</th><td>400/400</td><td>408.6 &plusmn; 64.6</td><td>4.93</td><td>134.0</td><td>1.16</td><td>606.1</td></tr>
+            <tr><th scope="row">Lamarre et al. (2024), adapted</th><td>399/400</td><td>383.3 &plusmn; 69.6</td><td>4.65</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            <tr><th scope="row">Always replanning</th><td>400/400</td><td>407.7 &plusmn; 66.5</td><td>4.90</td><td>129.1</td><td>4.90</td><td>743.9</td></tr>
+            <tr><th scope="row">Fixed order</th><td>400/400</td><td>402.5 &plusmn; 69.1</td><td>4.87</td><td>140.6</td><td>1.00</td><td>541.5</td></tr>
+            <tr><th scope="row">Fixed itinerary</th><td>231/400</td><td>287.3 &plusmn; 246.9</td><td>6.00</td><td>n/a</td><td>1.00</td><td>541.5</td></tr>
+            <tr><th scope="row">Return on overrun</th><td>400/400</td><td>145.1 &plusmn; 94.6</td><td>1.81</td><td>445.4</td><td>1.00</td><td>541.5</td></tr>
           </tbody>
         </table>
       </div>
-
-      <p class="case-note"><sup>&dagger;</sup> Always replanning's final empty-return decision is not counted. <sup>&ddagger;</sup> The three one-plan baselines share the departure search. <sup>&sect;</sup> <code>n/a</code>: the open-loop policy performs no return-feasibility checks, so no margin is monitored.</p>
-
+      <p class="case-note">Return-weighted reward is completed-site reward on successful return and zero otherwise. Plan adoptions count accepted nonempty visit plans, including departure. Minimum margin is measured before final return begins. Expansions count site-prefix labels. n/a means no margin monitoring; &mdash; means the metric is not reported for the external baseline.</p>
+      <div class="results-discussion">
+        <p><strong>Science return.</strong> The paired mean gain over Lamarre et al. (2024) is 25.29 points (95% CI [16.94, 31.90]); the gain over Fixed order is 6.07 points (95% CI [2.59, 10.15]), with 46 wins, 346 ties and 8 losses. Confidence intervals use 10,000 bootstrap resamples of the ten terrain clusters. The external baseline has one terminal-reserve shortfall; Fixed itinerary has 169 reserve violations and no deadline violations.</p>
+        <p><strong>Reward and replanning.</strong> Against Always replanning, LunarCert has 51 wins, 221 ties and 128 losses, with a mean reward difference of 0.86 (95% CI [&minus;4.17, 6.58]). Larger gains in fewer wins produce the positive mean; the signed-rank test favors Always replanning (<i>p</i> = 0.0104). Mean cumulative planning times are 35.01 s, 37.24 s and 32.19 s for LunarCert, Always replanning and Fixed order, respectively, including internal return checks and excluding shared preparation and execution simulation.</p>
+        <p><strong>External comparison.</strong> The independent adaptation of <a href="https://doi.org/10.1109/AERO58975.2024.10521136">Lamarre et al. (2024)</a> uses a mission-failure probability bound of &beta; = 0.05 with deviation-triggered replanning and recovery under the common mission model. Precomputed terrain routes replace segment search in TEMPEST.</p>
+      </div>
+      <details class="study-details">
+        <summary>View selected trajectories and checkpoint evolution</summary>
+        <figure class="paper-figure revision-figure">
+          <a href="assets/figures/lunarcert_route_atlas.png" target="_blank" rel="noreferrer" aria-label="Open selected trajectories from the 400-task evaluation: lowest return margin, most remaining-sequence changes, largest reward gain over fixed order, and a task with unchanged sequence and reward equal to always replanning at full resolution">
+            <img src="assets/figures/lunarcert_route_atlas.png" alt="Selected trajectories from the 400-task evaluation: lowest return margin, most remaining-sequence changes, largest reward gain over Fixed order, and a task with unchanged sequence and reward equal to Always replanning." loading="lazy" width="1428" height="380">
+          </a>
+          <figcaption>Selected trajectories from the 400-task evaluation: lowest return margin, most remaining-sequence changes, largest reward gain over Fixed order, and a task with unchanged sequence and reward equal to Always replanning.</figcaption>
+        </figure>
+        <figure class="paper-figure revision-figure">
+          <a href="assets/figures/lunarcert_replanning_evolution.png" target="_blank" rel="noreferrer" aria-label="Open mission evolution at departure and after visits to s2, s5 and s4 at full resolution">
+            <img src="assets/figures/lunarcert_replanning_evolution.png" alt="Mission evolution at departure and after visits to S2, S5 and S4. Backgrounds show auxiliary power on a shared scale, with elevation contours." loading="lazy" width="1428" height="429">
+          </a>
+          <figcaption>Mission evolution at departure and after visits to S2, S5 and S4. Backgrounds show auxiliary power on a shared scale, with elevation contours.</figcaption>
+        </figure>
+      </details>
 
       <div class="media-list">
         <figure class="result-media" id="figure-d1">
@@ -261,6 +295,46 @@
       </div>
     </section>
 
+    <section class="section" id="further-evaluation" aria-labelledby="evaluation-title">
+      <header class="section-heading compact-heading">
+        <h2 id="evaluation-title">Further evaluation</h2>
+        <p>Additional studies examine replanning thresholds, dwell bounds, route-library coverage, mission resources and model mismatch.</p>
+      </header>
+      <details class="study-details">
+        <summary>Replanning thresholds, dwell bounds and return routes</summary>
+        <p>The threshold sweep uses 50 tasks per setting, varying &delta;<sub>d</sub> &isin; {0.5, 1, 12} h and &delta;<sub>r</sub> &isin; {0, 10, 20}. All tasks return successfully; mean reward ranges from 407.93 to 415.83. Moving from (1 h, 0) to (12 h, 10) reduces mean plan adoptions from 1.66 to 1.28.</p>
+        <figure class="paper-figure revision-figure revision-figure-narrow">
+          <a href="assets/figures/lunarcert_confirmatory_sensitivity.png" target="_blank" rel="noreferrer" aria-label="Open replanning thresholds and dwell bounds at full resolution">
+            <img src="assets/figures/lunarcert_confirmatory_sensitivity.png" alt="Replanning thresholds and dwell bounds. Markers and bars show means and terrain-clustered 95% bootstrap confidence intervals. Panels show plan adoptions, search expansions, and the reward–margin tradeoff." loading="lazy" width="698" height="542">
+          </a>
+          <figcaption>Replanning thresholds and dwell bounds. Markers and bars show means and terrain-clustered 95% bootstrap confidence intervals. Panels show plan adoptions, search expansions, and the reward–margin tradeoff.</figcaption>
+        </figure>
+        <p>The dwell-bound comparison uses (1 h, 0) thresholds and upper bounds of 1.5, 2 or 2.4 times nominal dwell, or a fixed 72 h. All settings share executed dwells below 1.5 times nominal. Larger bounds restrict the science activities admitted while preserving return feasibility; all runs return successfully.</p>
+        <p>A five-route reference adds darkness- and communication-aware trees to the default three. The libraries agree on all tested certifications at seven energy-budget fractions along default trajectories; all rejections occur at the 20% fraction, equal to the reserve.</p>
+      </details>
+      <details class="study-details">
+        <summary>Mission scale and resource budgets</summary>
+        <p>Each setting uses 50 tasks. Adding four candidate sites raises mean search expansions about 44-fold while completed visits rise from 5.02 to 5.14. Reducing energy or mission duration limits feasible science activity. All tested missions return successfully.</p>
+        <div class="results-table-wrap" tabindex="0" role="region" aria-label="Scale and resource table; scroll horizontally on small screens">
+          <table class="results-table" id="scale-results-table">
+            <caption>Representative scale and resource settings; reward is return-weighted mean &plusmn; SD.</caption>
+            <thead><tr><th scope="col">Setting</th><th scope="col">Reward</th><th scope="col">Sites</th><th scope="col">Expansions</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">6 sites</th><td>415.8 &plusmn; 46.0</td><td>5.02</td><td>589.8</td></tr>
+              <tr><th scope="row">10 sites</th><td>436.6 &plusmn; 70.4</td><td>5.14</td><td>25979.5</td></tr>
+              <tr><th scope="row">480 kWh</th><td>196.6 &plusmn; 55.4</td><td>2.26</td><td>115.2</td></tr>
+              <tr><th scope="row">168 h</th><td>255.8 &plusmn; 59.4</td><td>2.94</td><td>213.7</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <details class="study-details">
+        <summary>Model mismatch and terrain resolution</summary>
+        <p>With planning forecasts and bounds unchanged, wider execution errors (speed 0.80–1.00; mechanical energy and auxiliary power 1.00–1.25) and a separate 25% auxiliary-load increase each yield successful returns for both LunarCert and Fixed order in all 50 tasks. Under higher auxiliary loads, LunarCert mean reward decreases from 415.83 to 349.26.</p>
+        <p>Replaying 20 fixed trajectories from both policies on 10-m terrain across ten windows increases total energy by 0.79% on average relative to 80-m execution. All trajectories meet the deadline and terminal reserve, although some traversals exceed the coarse time or energy bounds. Certification at finer resolution requires bounds valid for the refined paths.</p>
+      </details>
+    </section>
+
     <section class="section section-muted" id="field-matrix" aria-labelledby="field-matrix-title">
       <header class="section-heading">
         <p class="kicker">TIME-VARYING FIELDS</p>
@@ -270,37 +344,37 @@
       <div class="case-matrix-grid">
         <figure class="case-matrix-card field-matrix-card" id="field-01">
           <div class="case-matrix-head"><span class="figure-index">FIELD 01</span></div>
-          <h3>Strong sunset-to-dark transition</h3>
+          <h3 id="field-01-note">Strong sunset-to-dark transition</h3>
           <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_01_poster.png" aria-label="Field 01 time-varying environment animation" aria-describedby="field-01-note"><source src="assets/field_matrix/field_01.mp4" type="video/mp4"><a href="assets/field_matrix/field_01.mp4" download>Download Field 01 MP4</a></video></div>
         </figure>
 
         <figure class="case-matrix-card field-matrix-card" id="field-02">
           <div class="case-matrix-head"><span class="figure-index">FIELD 02</span></div>
-          <h3>Strong dark-to-lit transition</h3>
+          <h3 id="field-02-note">Strong dark-to-lit transition</h3>
           <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_02_poster.png" aria-label="Field 02 time-varying environment animation" aria-describedby="field-02-note"><source src="assets/field_matrix/field_02.mp4" type="video/mp4"><a href="assets/field_matrix/field_02.mp4" download>Download Field 02 MP4</a></video></div>
         </figure>
 
         <figure class="case-matrix-card field-matrix-card" id="field-03">
           <div class="case-matrix-head"><span class="figure-index">FIELD 03</span></div>
-          <h3>Lit-to-dark transition</h3>
+          <h3 id="field-03-note">Lit-to-dark transition</h3>
           <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_03_poster.png" aria-label="Field 03 time-varying environment animation" aria-describedby="field-03-note"><source src="assets/field_matrix/field_03.mp4" type="video/mp4"><a href="assets/field_matrix/field_03.mp4" download>Download Field 03 MP4</a></video></div>
         </figure>
 
         <figure class="case-matrix-card field-matrix-card" id="field-04">
           <div class="case-matrix-head"><span class="figure-index">FIELD 04</span></div>
-          <h3>Dark-to-lit transition</h3>
+          <h3 id="field-04-note">Dark-to-lit transition</h3>
           <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_04_poster.png" aria-label="Field 04 time-varying environment animation" aria-describedby="field-04-note"><source src="assets/field_matrix/field_04.mp4" type="video/mp4"><a href="assets/field_matrix/field_04.mp4" download>Download Field 04 MP4</a></video></div>
         </figure>
 
         <figure class="case-matrix-card field-matrix-card" id="field-05">
           <div class="case-matrix-head"><span class="figure-index">FIELD 05</span></div>
-          <h3>Dark-to-lit transition</h3>
+          <h3 id="field-05-note">Dark-to-lit transition</h3>
           <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_05_poster.png" aria-label="Field 05 time-varying environment animation" aria-describedby="field-05-note"><source src="assets/field_matrix/field_05.mp4" type="video/mp4"><a href="assets/field_matrix/field_05.mp4" download>Download Field 05 MP4</a></video></div>
         </figure>
 
         <figure class="case-matrix-card field-matrix-card" id="field-06">
           <div class="case-matrix-head"><span class="figure-index">FIELD 06</span></div>
-          <h3>Dark-to-lit transition</h3>
+          <h3 id="field-06-note">Dark-to-lit transition</h3>
           <div class="case-matrix-media"><video controls muted playsinline preload="none" width="1680" height="696" data-poster="assets/field_matrix/field_06_poster.png" aria-label="Field 06 time-varying environment animation" aria-describedby="field-06-note"><source src="assets/field_matrix/field_06.mp4" type="video/mp4"><a href="assets/field_matrix/field_06.mp4" download>Download Field 06 MP4</a></video></div>
         </figure>
       </div>
@@ -310,6 +384,7 @@
       <header class="section-heading">
         <p class="kicker">ADDITIONAL MISSION REPLAYS</p>
         <h2 id="case-matrix-title">Ten representative LunarCert mission replays</h2>
+        <p>Plan adoptions include departure and exclude empty-return decisions. Remaining-sequence changes compare visit sequences after completed sites are removed, including transitions to or from an empty sequence.</p>
       </header>
 
       <div class="case-matrix-grid">
@@ -321,8 +396,8 @@
               <a href="assets/case_matrix/case_01.mp4" download>Download Case 01 MP4</a>
             </video>
           </div>
-          <figcaption>
-            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S3, S4</dd></div><div><dt>Return-weighted reward</dt><dd>332.4</dd></div><div><dt>Minimum return margin</dt><dd>191.0 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          <figcaption id="case-01-note">
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S3, S4</dd></div><div><dt>Return-weighted reward</dt><dd>332.4</dd></div><div><dt>Minimum return margin</dt><dd>191.0 kWh</dd></div><div><dt>Plan adoptions</dt><dd>1</dd></div><div><dt>Remaining-sequence changes</dt><dd>1</dd></div></dl>
           </figcaption>
         </figure>
 
@@ -334,8 +409,8 @@
               <a href="assets/case_matrix/case_02.mp4" download>Download Case 02 MP4</a>
             </video>
           </div>
-          <figcaption>
-            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S3 &rarr; S5 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S2, S4</dd></div><div><dt>Return-weighted reward</dt><dd>306.9</dd></div><div><dt>Minimum return margin</dt><dd>101.0 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          <figcaption id="case-02-note">
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S3 &rarr; S5 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S2, S4</dd></div><div><dt>Return-weighted reward</dt><dd>306.9</dd></div><div><dt>Minimum return margin</dt><dd>101.0 kWh</dd></div><div><dt>Plan adoptions</dt><dd>1</dd></div><div><dt>Remaining-sequence changes</dt><dd>1</dd></div></dl>
           </figcaption>
         </figure>
 
@@ -347,8 +422,8 @@
               <a href="assets/case_matrix/case_03.mp4" download>Download Case 03 MP4</a>
             </video>
           </div>
-          <figcaption>
-            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S4 &rarr; S6 &rarr; S1 &rarr; S5</dd></div><div><dt>Sites skipped</dt><dd>S3</dd></div><div><dt>Return-weighted reward</dt><dd>395.5</dd></div><div><dt>Minimum return margin</dt><dd>174.7 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          <figcaption id="case-03-note">
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S4 &rarr; S6 &rarr; S1 &rarr; S5</dd></div><div><dt>Sites skipped</dt><dd>S3</dd></div><div><dt>Return-weighted reward</dt><dd>395.5</dd></div><div><dt>Minimum return margin</dt><dd>174.7 kWh</dd></div><div><dt>Plan adoptions</dt><dd>1</dd></div><div><dt>Remaining-sequence changes</dt><dd>1</dd></div></dl>
           </figcaption>
         </figure>
 
@@ -360,8 +435,8 @@
               <a href="assets/case_matrix/case_04.mp4" download>Download Case 04 MP4</a>
             </video>
           </div>
-          <figcaption>
-            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S6 &rarr; S4</dd></div><div><dt>Sites skipped</dt><dd>S3</dd></div><div><dt>Return-weighted reward</dt><dd>443.5</dd></div><div><dt>Minimum return margin</dt><dd>37.0 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          <figcaption id="case-04-note">
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S6 &rarr; S4</dd></div><div><dt>Sites skipped</dt><dd>S3</dd></div><div><dt>Return-weighted reward</dt><dd>443.5</dd></div><div><dt>Minimum return margin</dt><dd>37.0 kWh</dd></div><div><dt>Plan adoptions</dt><dd>1</dd></div><div><dt>Remaining-sequence changes</dt><dd>1</dd></div></dl>
           </figcaption>
         </figure>
 
@@ -373,8 +448,8 @@
               <a href="assets/case_matrix/case_05.mp4" download>Download Case 05 MP4</a>
             </video>
           </div>
-          <figcaption>
-            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S3, S4</dd></div><div><dt>Return-weighted reward</dt><dd>332.4</dd></div><div><dt>Minimum return margin</dt><dd>179.9 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          <figcaption id="case-05-note">
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S3, S4</dd></div><div><dt>Return-weighted reward</dt><dd>332.4</dd></div><div><dt>Minimum return margin</dt><dd>179.9 kWh</dd></div><div><dt>Plan adoptions</dt><dd>1</dd></div><div><dt>Remaining-sequence changes</dt><dd>1</dd></div></dl>
           </figcaption>
         </figure>
 
@@ -386,8 +461,8 @@
               <a href="assets/case_matrix/case_06.mp4" download>Download Case 06 MP4</a>
             </video>
           </div>
-          <figcaption>
-            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S4 &rarr; S3</dd></div><div><dt>Sites skipped</dt><dd>S6</dd></div><div><dt>Return-weighted reward</dt><dd>429.9</dd></div><div><dt>Minimum return margin</dt><dd>78.4 kWh</dd></div><div><dt>Adopted plans</dt><dd>3</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          <figcaption id="case-06-note">
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S5 &rarr; S1 &rarr; S4 &rarr; S3</dd></div><div><dt>Sites skipped</dt><dd>S6</dd></div><div><dt>Return-weighted reward</dt><dd>429.9</dd></div><div><dt>Minimum return margin</dt><dd>78.4 kWh</dd></div><div><dt>Plan adoptions</dt><dd>2</dd></div><div><dt>Remaining-sequence changes</dt><dd>1</dd></div></dl>
           </figcaption>
         </figure>
 
@@ -399,8 +474,8 @@
               <a href="assets/case_matrix/case_07.mp4" download>Download Case 07 MP4</a>
             </video>
           </div>
-          <figcaption>
-            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S6 &rarr; S4 &rarr; S5 &rarr; S1</dd></div><div><dt>Sites skipped</dt><dd>S2, S3</dd></div><div><dt>Return-weighted reward</dt><dd>356.2</dd></div><div><dt>Minimum return margin</dt><dd>68.5 kWh</dd></div><div><dt>Adopted plans</dt><dd>3</dd></div><div><dt>Route changes</dt><dd>2</dd></div></dl>
+          <figcaption id="case-07-note">
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S6 &rarr; S4 &rarr; S5 &rarr; S1</dd></div><div><dt>Sites skipped</dt><dd>S2, S3</dd></div><div><dt>Return-weighted reward</dt><dd>356.2</dd></div><div><dt>Minimum return margin</dt><dd>68.5 kWh</dd></div><div><dt>Plan adoptions</dt><dd>2</dd></div><div><dt>Remaining-sequence changes</dt><dd>2</dd></div></dl>
           </figcaption>
         </figure>
 
@@ -412,8 +487,8 @@
               <a href="assets/case_matrix/case_08.mp4" download>Download Case 08 MP4</a>
             </video>
           </div>
-          <figcaption>
-            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S4 &rarr; S5 &rarr; S6 &rarr; S3</dd></div><div><dt>Sites skipped</dt><dd>S1</dd></div><div><dt>Return-weighted reward</dt><dd>420.6</dd></div><div><dt>Minimum return margin</dt><dd>37.9 kWh</dd></div><div><dt>Adopted plans</dt><dd>3</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          <figcaption id="case-08-note">
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S4 &rarr; S5 &rarr; S6 &rarr; S3</dd></div><div><dt>Sites skipped</dt><dd>S1</dd></div><div><dt>Return-weighted reward</dt><dd>420.6</dd></div><div><dt>Minimum return margin</dt><dd>37.9 kWh</dd></div><div><dt>Plan adoptions</dt><dd>2</dd></div><div><dt>Remaining-sequence changes</dt><dd>1</dd></div></dl>
           </figcaption>
         </figure>
 
@@ -425,8 +500,8 @@
               <a href="assets/case_matrix/case_09.mp4" download>Download Case 09 MP4</a>
             </video>
           </div>
-          <figcaption>
-            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S4 &rarr; S5 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S1, S3</dd></div><div><dt>Return-weighted reward</dt><dd>296.2</dd></div><div><dt>Minimum return margin</dt><dd>176.7 kWh</dd></div><div><dt>Adopted plans</dt><dd>2</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          <figcaption id="case-09-note">
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S2 &rarr; S4 &rarr; S5 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S1, S3</dd></div><div><dt>Return-weighted reward</dt><dd>296.2</dd></div><div><dt>Minimum return margin</dt><dd>176.7 kWh</dd></div><div><dt>Plan adoptions</dt><dd>1</dd></div><div><dt>Remaining-sequence changes</dt><dd>1</dd></div></dl>
           </figcaption>
         </figure>
 
@@ -438,8 +513,8 @@
               <a href="assets/case_matrix/case_10.mp4" download>Download Case 10 MP4</a>
             </video>
           </div>
-          <figcaption>
-            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S5 &rarr; S2 &rarr; S4 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S3</dd></div><div><dt>Return-weighted reward</dt><dd>427.7</dd></div><div><dt>Minimum return margin</dt><dd>154.0 kWh</dd></div><div><dt>Adopted plans</dt><dd>3</dd></div><div><dt>Route changes</dt><dd>1</dd></div></dl>
+          <figcaption id="case-10-note">
+            <dl class="case-metrics"><div><dt>Sites completed</dt><dd>S5 &rarr; S2 &rarr; S4 &rarr; S1 &rarr; S6</dd></div><div><dt>Sites skipped</dt><dd>S3</dd></div><div><dt>Return-weighted reward</dt><dd>427.7</dd></div><div><dt>Minimum return margin</dt><dd>154.0 kWh</dd></div><div><dt>Plan adoptions</dt><dd>2</dd></div><div><dt>Remaining-sequence changes</dt><dd>1</dd></div></dl>
           </figcaption>
         </figure>
       </div>

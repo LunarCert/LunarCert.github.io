@@ -1,0 +1,197 @@
+{
+  "date": "2026-11-23",
+  "manuscript_commit": "fdc30f5bf09920ef5c557961d94c01c526d38030",
+  "source_authority": "Current ieee_manuscript.tex, with round39 frozen nonempty-adoption correction for existing replay task identities.",
+  "sources": [
+    {
+      "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\ieee_manuscript.tex",
+      "sha256": "c721006cf6dec117d83cabf8d5ec9ceb9f2b411fb696b2a0ff5fd6bbc4bac5ab"
+    },
+    {
+      "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\revision\\round39_r45_6_metrics\\corrected_counts.csv",
+      "sha256": "a7de88cc6d8dd89326c5dc100368f2891e8f5b00bd738b63323eefe53cbe90e3"
+    },
+    {
+      "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\web\\data\\lunarcert-case-matrix.json",
+      "sha256": "a943e7c720f14ea294990ffcc1fe21a7c5a20e63716a9f7d0170c97cc5107827"
+    },
+    {
+      "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_expedition_framework.pdf",
+      "sha256": "bb0e883989d48ed7300ece1464441620e132a17820ff3635cbea16a3acc9e6cf"
+    },
+    {
+      "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_environment_matrix.pdf",
+      "sha256": "6cab5e3466d09e22618de1c7a17b76ae9a3f2a91bfc99c59defda2352d9aaab9"
+    },
+    {
+      "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_route_atlas.pdf",
+      "sha256": "bc409a61c7b3053d5ffde1c83d6015cc259e912f0f746bab8111715993bcead5"
+    },
+    {
+      "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_replanning_evolution.pdf",
+      "sha256": "3e4c9283cabc9b975862c2ade65a70b9bf9293f865281e784f9754bf71b65dc2"
+    },
+    {
+      "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_confirmatory_sensitivity.pdf",
+      "sha256": "47a7a73dc75cacf6ce8bcc047044ee70c9d7b060af194468ac34f6c57b529a7d"
+    },
+    {
+      "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\references.bib",
+      "sha256": "082f20b7df68c3aff1b5cc23df32502c968873482cd6c0c3670ccfe7dea9f472"
+    },
+    {
+      "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\scripts\\check_web_sync.py",
+      "sha256": "f17d8fc94cb0dd846d480d0074c4be6c67ebc6e399ce657f1eea97ac61e8b3fd"
+    }
+  ],
+  "cases": [
+    {
+      "index": 1,
+      "case_id": "highres_site42_0010_phase3",
+      "seed": 20260809,
+      "plan_adoptions": 1,
+      "remaining_sequence_changes": 1,
+      "completed_sites": "S2 → S5 → S1 → S6",
+      "skipped_sites": "S3, S4",
+      "safe_science_reward": 332.40758180618286,
+      "minimum_return_margin_kwh": 191.01320756876694
+    },
+    {
+      "index": 2,
+      "case_id": "highres_npb_0003_phase2",
+      "seed": 20260809,
+      "plan_adoptions": 1,
+      "remaining_sequence_changes": 1,
+      "completed_sites": "S3 → S5 → S1 → S6",
+      "skipped_sites": "S2, S4",
+      "safe_science_reward": 306.88308000564575,
+      "minimum_return_margin_kwh": 100.986566381268
+    },
+    {
+      "index": 3,
+      "case_id": "highres_npb_0003_phase0",
+      "seed": 20260805,
+      "plan_adoptions": 1,
+      "remaining_sequence_changes": 1,
+      "completed_sites": "S2 → S4 → S6 → S1 → S5",
+      "skipped_sites": "S3",
+      "safe_science_reward": 395.53587675094604,
+      "minimum_return_margin_kwh": 174.66271821683014
+    },
+    {
+      "index": 4,
+      "case_id": "highres_dm1_0002_phase2",
+      "seed": 20260801,
+      "plan_adoptions": 1,
+      "remaining_sequence_changes": 1,
+      "completed_sites": "S2 → S5 → S1 → S6 → S4",
+      "skipped_sites": "S3",
+      "safe_science_reward": 443.50113928318024,
+      "minimum_return_margin_kwh": 37.006575095290756
+    },
+    {
+      "index": 5,
+      "case_id": "highres_site42_0010_phase1",
+      "seed": 20260809,
+      "plan_adoptions": 1,
+      "remaining_sequence_changes": 1,
+      "completed_sites": "S2 → S5 → S1 → S6",
+      "skipped_sites": "S3, S4",
+      "safe_science_reward": 332.40758180618286,
+      "minimum_return_margin_kwh": 179.88745550348446
+    },
+    {
+      "index": 6,
+      "case_id": "highres_haworth_0009_phase0",
+      "seed": 20260809,
+      "plan_adoptions": 2,
+      "remaining_sequence_changes": 1,
+      "completed_sites": "S2 → S5 → S1 → S4 → S3",
+      "skipped_sites": "S6",
+      "safe_science_reward": 429.94918167591095,
+      "minimum_return_margin_kwh": 78.38102168527763
+    },
+    {
+      "index": 7,
+      "case_id": "highres_sl2_0003_phase0",
+      "seed": 20260809,
+      "plan_adoptions": 2,
+      "remaining_sequence_changes": 2,
+      "completed_sites": "S6 → S4 → S5 → S1",
+      "skipped_sites": "S2, S3",
+      "safe_science_reward": 356.20441913604736,
+      "minimum_return_margin_kwh": 68.53614563259407
+    },
+    {
+      "index": 8,
+      "case_id": "highres_npa_0001_phase0",
+      "seed": 20260805,
+      "plan_adoptions": 2,
+      "remaining_sequence_changes": 1,
+      "completed_sites": "S2 → S4 → S5 → S6 → S3",
+      "skipped_sites": "S1",
+      "safe_science_reward": 420.6062376499176,
+      "minimum_return_margin_kwh": 37.87313831891687
+    },
+    {
+      "index": 9,
+      "case_id": "highres_shoemaker_0001_phase2",
+      "seed": 20260802,
+      "plan_adoptions": 1,
+      "remaining_sequence_changes": 1,
+      "completed_sites": "S2 → S4 → S5 → S6",
+      "skipped_sites": "S1, S3",
+      "safe_science_reward": 296.2222057580948,
+      "minimum_return_margin_kwh": 176.73103979669162
+    },
+    {
+      "index": 10,
+      "case_id": "highres_npa_0001_phase2",
+      "seed": 20260805,
+      "plan_adoptions": 2,
+      "remaining_sequence_changes": 1,
+      "completed_sites": "S5 → S2 → S4 → S1 → S6",
+      "skipped_sites": "S3",
+      "safe_science_reward": 427.73918628692627,
+      "minimum_return_margin_kwh": 153.99486491554978
+    }
+  ],
+  "scope": "Local static project page. No experiment, manuscript, response-letter, or deployment changes.",
+  "figure_exports": [
+    {
+      "source": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_expedition_framework.pdf",
+      "target": "assets/figures/framework.png",
+      "dpi": 200,
+      "renderer": "PyMuPDF 1.26.1",
+      "sha256": "533f67408847c3717adee213f7ce48f153bb78332bf57cd84fc76e436050aea4"
+    },
+    {
+      "source": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_environment_matrix.pdf",
+      "target": "assets/figures/lunarcert_environment_matrix.png",
+      "dpi": 200,
+      "renderer": "PyMuPDF 1.26.1",
+      "sha256": "5814098690473d1ca7e89fa1b263f35fa0f6f411f41322fc311fa25ba5a8f097"
+    },
+    {
+      "source": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_route_atlas.pdf",
+      "target": "assets/figures/lunarcert_route_atlas.png",
+      "dpi": 200,
+      "renderer": "PyMuPDF 1.26.1",
+      "sha256": "eb99e21a66eebd91429739902fd102f3073c70ab94364e83f04866efd8c77c14"
+    },
+    {
+      "source": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_replanning_evolution.pdf",
+      "target": "assets/figures/lunarcert_replanning_evolution.png",
+      "dpi": 200,
+      "renderer": "PyMuPDF 1.26.1",
+      "sha256": "79a2c9b908f34e9ba4cd3361cbf38d446532e697dcabc9d305232047243dbd2a"
+    },
+    {
+      "source": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_confirmatory_sensitivity.pdf",
+      "target": "assets/figures/lunarcert_confirmatory_sensitivity.png",
+      "dpi": 200,
+      "renderer": "PyMuPDF 1.26.1",
+      "sha256": "17b5d5614d0ab2a8dfbea6cd696579ec28f4c1992161ac50cb605d2c3aae70c2"
+    }
+  ]
+}

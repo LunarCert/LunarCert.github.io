@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-23",
+  "tool": "Playwright CLI / Chromium",
+  "desktop": {
+    "viewport": 1440,
+    "document_width": 1440,
+    "loaded_images": 15
+  },
+  "mobile": {
+    "viewport": 390,
+    "document_width": 390,
+    "table_width": 920,
+    "table_container_width": 354,
+    "table_scrolls_horizontally": true
+  },
+  "narrow_mobile": {
+    "viewport": 320,
+    "document_width": 320,
+    "section_heading_visible": true
+  },
+  "supporting_details_opened": 3,
+  "video_playback": {
+    "first_played": true,
+    "second_played": true,
+    "first_pauses_when_second_plays": true,
+    "all_21_videos_loop": true
+  },
+  "page_errors": [],
+  "failed_http_responses": [],
+  "final_framework_dimensions": [
+    1428,
+    490
+  ],
+  "visual_review": "Desktop main table, current PDF-derived framework, mobile supporting study and section heading inspected. No clipping or overlap in reviewed regions.",
+  "page_sha256": "156cef1dfe9b2c2b6bb9cebd774d4f7fccacc9896a3abf3abf6cc61622f7509f",
+  "stylesheet_sha256": "64156c77aa1dfec4e931ecb2f4c188240db52739ed2d67da6bcb9f4f428fdd51"
+}
