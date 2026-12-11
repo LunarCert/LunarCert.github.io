@@ -62,13 +62,13 @@
       <div class="publication-meta">
         <p class="publication-authors">Anonymous Authors</p>
         <div class="hero-actions">
-          <span class="button button-disabled">Code (coming soon)</span>
+          <span class="button button-disabled">Code (upon acceptance)</span>
         </div>
       </div>
 
       <article class="paper-abstract" aria-labelledby="abstract-heading">
         <h2 id="abstract-heading">Abstract</h2>
-        <p>Long-duration crewed lunar expeditions require multi-site science planning that preserves base-return feasibility under uncertain dwell times and time-varying auxiliary loads. Time-varying auxiliary power can make earlier action completion require more return energy. We propose LunarCert, which admits a move, wait or dwell interval only when one stored return route meets the deadline and terminal reserve throughout the predicted completion-time interval. From a certified start, this rule preserves a certified immediate-return option at every accepted checkpoint under accurate environmental forecasts, bounded execution errors and traversable discrete edges. Precomputed return-route trees support bounded site-order search and checkpoint verification; selective replanning uses dwell-deviation triggers and reward-gated plan replacement. On 400 matched 336-h tasks across ten south-polar terrains, LunarCert satisfied the return constraints in every task. Plan adoptions decreased by 76.4% relative to Always replanning, while the signed-rank test favored that baseline. Mean return-weighted reward increased by 25.29 points over an adapted risk-bounded mission planner and 6.07 points over Fixed order. These results quantify the method&#x27;s reward–computation tradeoff.</p>
+        <p>Long-duration crewed lunar expeditions require multi-site science planning that preserves base-return feasibility under uncertain dwell times and time-varying auxiliary loads. Because shifting illumination and communication loads can make an earlier return cost more energy, point-time checks are insufficient. We propose LunarCert, which admits a move, wait, or dwell action only when one stored return route meets the deadline and terminal reserve throughout the predicted completion-time interval. From a certified start, this rule preserves an immediate-return certificate at every accepted checkpoint under accurate environmental forecasts, bounded execution errors, and traversable discrete edges. Precomputed return-route trees support bounded site-order search and checkpoint verification, while selective replanning pairs dwell-deviation triggers with reward-gated replacement. On 400 matched 336-h tasks across ten south-polar terrains, LunarCert satisfied the return constraints in every task, raising mean return-weighted reward by 25.29 points over an adapted risk-bounded planner and 6.07 over Fixed order. Plan adoptions decreased by 76.4% relative to Always replanning, while the signed-rank test favored that baseline on reward. This quantifies the reward–plan-stability tradeoff.</p>
       </article>
     </section>
 
@@ -78,7 +78,7 @@
       </header>
       <div class="method-summary">
         <p><strong>Certify the full completion interval.</strong> A move, wait or dwell is admitted only when one stored route meets the return deadline and terminal reserve throughout its predicted completion-time interval. This accounts for time-varying loads that can make an earlier departure require more return energy.</p>
-        <p><strong>Reuse return routes.</strong> Three precomputed trees provide candidate return routes for bounded site-order search and checkpoint verification. From a certified start, accepted checkpoints retain an immediate-return option under accurate forecasts, bounded execution errors and traversable discrete edges.</p>
+        <p><strong>Reuse return routes.</strong> Three precomputed trees provide candidate return routes for bounded site-order search and checkpoint verification. From a certified start, accepted checkpoints retain an immediate-return option under accurate forecasts, the stated load and execution-error bounds for continuation and return actions, and continued rover mobility on traversable discrete edges. Conservative bounds or a finite route library can prevent certification even when a feasible return route exists.</p>
         <p><strong>Search selectively.</strong> A dwell deviation of at least 12 h or an empty feasible prefix triggers a search. A nonempty retained plan is replaced only when a feasible candidate improves predicted reward by more than 10 points; an empty prefix permits any feasible replacement.</p>
       </div>
       <div class="method-grid">
@@ -213,7 +213,7 @@
       <p class="case-note">Return-weighted reward is completed-site reward on successful return and zero otherwise. Plan adoptions count accepted nonempty visit plans, including departure. Minimum margin is measured before final return begins. Expansions count site-prefix labels. n/a means no margin monitoring; &mdash; means the metric is not reported for the external baseline.</p>
       <div class="results-discussion">
         <p><strong>Science return.</strong> The paired mean gain over Lamarre et al. (2024) is 25.29 points (95% CI [16.94, 31.90]); the gain over Fixed order is 6.07 points (95% CI [2.59, 10.15]), with 46 wins, 346 ties and 8 losses. Confidence intervals use 10,000 bootstrap resamples of the ten terrain clusters. The external baseline has one terminal-reserve shortfall; Fixed itinerary has 169 reserve violations and no deadline violations.</p>
-        <p><strong>Reward and replanning.</strong> Against Always replanning, LunarCert has 51 wins, 221 ties and 128 losses, with a mean reward difference of 0.86 (95% CI [&minus;4.17, 6.58]). Larger gains in fewer wins produce the positive mean; the signed-rank test favors Always replanning (<i>p</i> = 0.0104). Mean cumulative planning times are 35.01 s, 37.24 s and 32.19 s for LunarCert, Always replanning and Fixed order, respectively, including internal return checks and excluding shared preparation and execution simulation.</p>
+        <p><strong>Reward and replanning.</strong> Against Always replanning, LunarCert has 51 wins, 221 ties and 128 losses, with a mean reward difference of 0.86 (95% CI [&minus;4.17, 6.58]). Larger gains in fewer wins produce the positive mean; the signed-rank test favors Always replanning (<i>p</i> = 0.0104). On the ten first-epoch tasks (seed 20260801), mean cumulative planning time per mission is 35.01 s, 37.24 s and 32.19 s for LunarCert, Always replanning and Fixed order, respectively. This independent timing comparison includes internal return checks and excludes shared preparation and execution simulation.</p>
         <p><strong>External comparison.</strong> The independent adaptation of <a href="https://doi.org/10.1109/AERO58975.2024.10521136">Lamarre et al. (2024)</a> uses a mission-failure probability bound of &beta; = 0.05 with deviation-triggered replanning and recovery under the common mission model. Precomputed terrain routes replace segment search in TEMPEST.</p>
       </div>
       <details class="study-details">
@@ -302,7 +302,7 @@
       </header>
       <details class="study-details">
         <summary>Replanning thresholds, dwell bounds and return routes</summary>
-        <p>The threshold sweep uses 50 tasks per setting, varying &delta;<sub>d</sub> &isin; {0.5, 1, 12} h and &delta;<sub>r</sub> &isin; {0, 10, 20}. All tasks return successfully; mean reward ranges from 407.93 to 415.83. Moving from (1 h, 0) to (12 h, 10) reduces mean plan adoptions from 1.66 to 1.28.</p>
+        <p>The threshold sweep uses 50 tasks per setting, varying &delta;<sub>d</sub> &isin; {0.5, 1, 12} h and &delta;<sub>r</sub> &isin; {0, 10, 20}. Dwell inputs are generated under the 72-h cap and shared across threshold settings. All tasks return successfully; mean reward ranges from 407.93 to 415.83. Moving from (1 h, 0) to (12 h, 10) reduces mean plan adoptions from 1.66 to 1.28.</p>
         <figure class="paper-figure revision-figure revision-figure-narrow">
           <a href="assets/figures/lunarcert_confirmatory_sensitivity.png" target="_blank" rel="noreferrer" aria-label="Open replanning thresholds and dwell bounds at full resolution">
             <img src="assets/figures/lunarcert_confirmatory_sensitivity.png" alt="Replanning thresholds and dwell bounds. Markers and bars show means and terrain-clustered 95% bootstrap confidence intervals. Panels show plan adoptions, search expansions, and the reward–margin tradeoff." loading="lazy" width="698" height="542">
@@ -314,7 +314,7 @@
       </details>
       <details class="study-details">
         <summary>Mission scale and resource budgets</summary>
-        <p>Each setting uses 50 tasks. Adding four candidate sites raises mean search expansions about 44-fold while completed visits rise from 5.02 to 5.14. Reducing energy or mission duration limits feasible science activity. All tested missions return successfully.</p>
+        <p>Each setting uses 50 tasks. Adding four candidate sites raises mean search expansions about 44-fold while completed visits rise from 5.02 to 5.14. Reducing energy or mission duration limits feasible science activity. The 480 kWh energy budget and the 168 h horizon are varied separately; the 480 kWh setting uses a 20% reserve (96 kWh). All tested missions return successfully.</p>
         <div class="results-table-wrap" tabindex="0" role="region" aria-label="Scale and resource table; scroll horizontally on small screens">
           <table class="results-table" id="scale-results-table">
             <caption>Representative scale and resource settings; reward is return-weighted mean &plusmn; SD.</caption>

@@ -27,7 +27,13 @@ for item in record['sources']:
     assert hashlib.sha256(Path(item['path']).read_bytes()).hexdigest() == item['sha256'], item['path']
 
 abstract = source.split('\\begin{abstract}', 1)[1].split(' Project page:', 1)[0].strip()
-abstract = abstract[len('\\revised{'):-1].replace('\\LunarCert{}', 'LunarCert').replace('\\%', '%').replace('--', '–')
+abstract = abstract.replace('\\LunarCert{}', 'LunarCert').replace('\\%', '%')
+# Revision markup may wrap all prose or only selected passages. Unwrap it
+# independently of presentation so the comparison always uses current prose.
+while '\\revised{' in abstract:
+    abstract, replaced = re.subn(r'\\revised\{([^{}]*)\}', r'\1', abstract)
+    assert replaced, 'Unsupported nested revision markup in abstract'
+abstract = abstract.replace('--', '–')
 assert soup.select_one('.paper-abstract p').get_text() == abstract
 
 def numbers(text):
@@ -105,6 +111,11 @@ for video in videos:
 
 assert 'slip ratio ≤ 0.42' in soup.get_text()
 assert 'gain > δ' in soup.get_text()
+assert 'reward–plan-stability tradeoff' in soup.select_one('.paper-abstract p').get_text()
+assert 'on reward' in soup.select_one('.paper-abstract p').get_text()
+assert 'ten first-epoch tasks' in soup.get_text() and 'seed 20260801' in soup.get_text()
+assert '96 kWh' in soup.get_text()
+assert 'Code (upon acceptance)' in soup.get_text()
 for stale in ['1.93', '607.5', '745.4', '542.8', '61% fewer', 'Route changes']:
     assert stale not in soup.get_text(), stale
 
@@ -119,6 +130,8 @@ result = {
     'aria_references_and_unique_ids': True,
     'withdrawn_claims_absent': True,
     'structured_metadata_valid': True,
+    'timing_sample_and_release_scope_verified': True,
+    'abstract_revision_markup_unwrapped': True,
     'page_sha256': hashlib.sha256((WEB / 'index.html').read_bytes()).hexdigest(),
     'stylesheet_sha256': hashlib.sha256((WEB / 'assets/css/styles.css').read_bytes()).hexdigest(),
 }

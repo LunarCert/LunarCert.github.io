@@ -9,6 +9,8 @@
   "aria_references_and_unique_ids": true,
   "withdrawn_claims_absent": true,
   "structured_metadata_valid": true,
-  "page_sha256": "156cef1dfe9b2c2b6bb9cebd774d4f7fccacc9896a3abf3abf6cc61622f7509f",
+  "timing_sample_and_release_scope_verified": true,
+  "abstract_revision_markup_unwrapped": true,
+  "page_sha256": "97a5af32e470f15837f97aff4bd5e584e3aec76490b74fac783404d05493f007",
   "stylesheet_sha256": "64156c77aa1dfec4e931ecb2f4c188240db52739ed2d67da6bcb9f4f428fdd51"
 }

@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-23",
-  "manuscript_commit": "fdc30f5bf09920ef5c557961d94c01c526d38030",
-  "source_authority": "Current ieee_manuscript.tex, with round39 frozen nonempty-adoption correction for existing replay task identities.",
+  "date": "2026-12-11",
+  "manuscript_commit": "c374de9a5099ecce8d9e7bc7da2725c1ff97a421",
+  "source_authority": "Current ieee_manuscript.tex; frozen round39 nonempty-adoption correction and unchanged paper figure PDFs.",
   "sources": [
     {
       "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\ieee_manuscript.tex",
-      "sha256": "c721006cf6dec117d83cabf8d5ec9ceb9f2b411fb696b2a0ff5fd6bbc4bac5ab"
+      "sha256": "f9b1a620678992c561ca3231143a9f0528ecbd8de13050c350f4a70695d210bf"
     },
     {
       "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\revision\\round39_r45_6_metrics\\corrected_counts.csv",
@@ -37,7 +37,7 @@
     },
     {
       "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\references.bib",
-      "sha256": "082f20b7df68c3aff1b5cc23df32502c968873482cd6c0c3670ccfe7dea9f472"
+      "sha256": "682bbe4f23e9dcfb0cac08e911fe728592cfa37799a0baf9ad660a2ff594c7e7"
     },
     {
       "path": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\scripts\\check_web_sync.py",
@@ -156,7 +156,7 @@
       "minimum_return_margin_kwh": 153.99486491554978
     }
   ],
-  "scope": "Local static project page. No experiment, manuscript, response-letter, or deployment changes.",
+  "scope": "Update local static project page and publish verified revision to the public GitHub Pages repository; no manuscript, response, experiment or media changes.",
   "figure_exports": [
     {
       "source": "E:\\my_code\\GPP2\\paper\\paper1_revision_package\\my_revision\\figures\\lunarcert_expedition_framework.pdf",
